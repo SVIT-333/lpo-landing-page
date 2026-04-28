@@ -735,14 +735,24 @@ img, svg { display: block; max-width: 100%; }
 }
 .trustbar__item i { width: 16px; height: 16px; color: var(--primary); }
 .trustbar__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
-@media (max-width: 767px) {
+
+/* Tablet — wrap + center */
+@media (max-width: 1023px) {
   .trustbar__row {
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 14px 20px;
+    justify-content: center;
+    gap: 14px 24px;
   }
   .trustbar__dot { display: none; }
   .trustbar__item { white-space: normal; }
+}
+
+/* Mobile — wrap + left align */
+@media (max-width: 767px) {
+  .trustbar__row {
+    justify-content: flex-start;
+    gap: 12px 20px;
+  }
 }
 
 /* ————————————————— Proof banner ————————————————— */
