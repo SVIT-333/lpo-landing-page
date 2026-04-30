@@ -1,4 +1,5 @@
 import Icon from './Icon'
+import SocialShare from './SocialShare'
 
 export default function FooterSection() {
   return (
@@ -30,6 +31,10 @@ export default function FooterSection() {
             <span className="footer__badge"><Icon name="star" size={14} /> Glassdoor Top Employer</span>
           </div>
         </div>
+        <SocialShare
+          title="Legal Process Outsourcing Philippines | STAFFVIRTUAL"
+          label="Share this page"
+        />
         <div className="footer__bottom">
           <span>© 2026 STAFFVIRTUAL. All rights reserved.</span>
           <span className="footer__links">

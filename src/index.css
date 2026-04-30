@@ -1503,6 +1503,95 @@ img, svg { display: block; max-width: 100%; }
 }
 .footer__bottom a:hover { color: #fff; }
 
+/* ————————————————— Social share ————————————————— */
+.share {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin: 24px 0 0;
+}
+.share__label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+.share__buttons { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.share__btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75);
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out), background 200ms var(--ease-out),
+              border-color 200ms var(--ease-out), color 200ms var(--ease-out),
+              box-shadow 200ms var(--ease-out);
+}
+.share__btn svg { width: 16px; height: 16px; }
+.share__btn:hover {
+  background: var(--share-brand, var(--primary));
+  border-color: var(--share-brand, var(--primary));
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -8px rgba(0,0,0,0.5);
+}
+.share__btn:focus-visible {
+  outline: 2px solid var(--share-brand, var(--primary));
+  outline-offset: 2px;
+}
+.share__btn--copy { padding: 0; }
+.share__btn--copy.is-copied {
+  background: var(--sv-success);
+  border-color: var(--sv-success);
+  color: #fff;
+}
+.share__toast {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 5px 10px;
+  background: var(--sv-success);
+  color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.share__toast::after {
+  content: ""; position: absolute; left: 50%; top: 100%;
+  transform: translateX(-50%);
+  border: 4px solid transparent; border-top-color: var(--sv-success);
+}
+.share__btn--copy.is-copied .share__toast {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Light tone variant — for use on white sections */
+.share--light {
+  border-top-color: var(--border);
+  border-bottom-color: var(--border);
+}
+.share--light .share__label { color: var(--fg-muted); }
+.share--light .share__btn {
+  background: #fff;
+  border-color: var(--border);
+  color: var(--fg-muted);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.share--light .share__btn:hover { color: #fff; }
+
+@media (max-width: 480px) {
+  .share { gap: 10px; padding: 16px 0; }
+  .share__btn { width: 36px; height: 36px; }
+  .share__btn svg { width: 15px; height: 15px; }
+}
+
 /* ————————————————— Tweaks panel ————————————————— */
 .tweaks {
   position: fixed; bottom: 24px; right: 24px;
